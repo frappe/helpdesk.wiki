@@ -6,3 +6,4 @@ For product documentation see [docs.frappe.io/helpdesk](https://docs.frappe.io/h
 ## Upgrade guides
 
 - [Migrating customizations from HD Ticket Comment to Comment](https://github.com/frappe/helpdesk/wiki/Migrating-customizations-from-HD-Ticket-Comment-to-Comment) — ticket comments, activity and notifications moved to their core equivalents in [#3700](https://github.com/frappe/helpdesk/pull/3700). Read this if you have custom code against `HD Ticket Comment`, `HD Ticket Activity` or `HD Notification`.
+- [Migrating customizations for ticket field permissions](https://github.com/frappe/helpdesk/wiki/Migrating-customizations-for-ticket-field-permissions) — `HD Ticket` fields moved to permission levels 7 and 8, and customers can change only a few fields after raising a ticket, in [#3544](https://github.com/frappe/helpdesk/pull/3544). Read this if you have custom code that reads or saves tickets as a customer, or reads `hide_from_customer`.
