@@ -55,6 +55,7 @@ After the migration:
 - The knowledge base stays private. Visitors who are not logged in cannot read any article until you turn on **Make knowledge base public** and set articles to **Public**.
 - Your value of **Use knowledge base as home** stays.
 - The customer manager switches in **Portal Settings** are off.
+- Logged-in users see a **Raise a ticket** button at the top right of the knowledge base pages. To hide it, turn off **Show Raise a ticket button** in **Settings → Knowledge Base**.
 
 Old links keep working:
 
@@ -77,6 +78,7 @@ Emails about portal tickets now link to `/help/tickets/<ticket>`. If an email te
 - **Email recipients**: customers no longer see who else an email went to. To, CC and BCC show only to agents.
 - **Attachments**: a reply can include only files that the sender uploaded.
 - **Ticket export**: customers can export the tickets that they can see. To stop this, remove the **Export** permission on **HD Ticket** from the **HD Customer** and **HD Customer Manager** roles in **Role Permission Manager**.
+- **Brand name and logo**: when you save the brand name or the brand logo in **HD Settings**, Helpdesk also writes them to **Website Settings** (`app_name`, `app_logo`) and to the `site_name` default. The login page, the desk and framework emails, such as the welcome email, then use your brand.
 - **Form scripts**: scripts with **Apply to customer portal** still run on the ticket page and the new ticket form of the portal. The new flag **Apply to knowledge base** runs a script on the knowledge base pages. See [Knowledge Base Settings](https://docs.frappe.io/helpdesk/knowledge-base-settings#add-custom-buttons-and-links-with-a-form-script).
 
 ## Changes for Developers
@@ -91,6 +93,8 @@ Code that calls these methods through `/api/method` must change:
 | `get_article(name)` returned `category_id`, `creation` and the author's email, also to visitors | Returns `category`, `visibility`, `views`, `title_slug` and `minutes`. It does not return `creation`, and `author` has only `name` and `image`. Accepts `<name>-<slug>`. Visitors get "Please sign in to read the knowledge base" unless the knowledge base is public, and then only **Public** articles. |
 | `get_categories()` was sorted by article count and returned `modified` | Sorted by name. Returns `description`, `icon`, `pinned`, `pinned_order` and `article_count`, and no `modified`. Returns only categories with an article that the reader can read. |
 
+`helpdesk.helpdesk.doctype.hd_ticket.api.get_one` also returns `customer_image`, the **Image** of the ticket's **Customer**.
+
 Permission hooks:
 
 - **HD Article**: a customer or a visitor who calls `/api/resource/HD Article` gets only the published articles that they can read.
@@ -100,7 +104,7 @@ New fields:
 
 - **HD Article**: `visibility` (`Public`, `Customers` or `Private`), `excerpt`.
 - **HD Article Category**: `pinned`, `pinned_order`.
-- **HD Settings**: `public_knowledge_base`, `allow_anonymous_article_voting`, `banner_image`, `banner_preset`, `allow_customer_managers_to_invite`, `allow_customer_managers_to_manage_members`, `allow_customer_managers_to_edit_organization`.
+- **HD Settings**: `public_knowledge_base`, `allow_anonymous_article_voting`, `hide_raise_ticket_button`, `banner_image`, `banner_preset`, `allow_customer_managers_to_invite`, `allow_customer_managers_to_manage_members`, `allow_customer_managers_to_edit_organization`.
 - **HD Ticket**: `entry_point`, `source_article`, `source_search`. They record where a customer started when they raised a ticket in the portal, for example from an article or from a search. Agents see them in the **Origin** section of the ticket in Desk.
 - **HD Form Script**: `apply_to_knowledge_base`.
 
